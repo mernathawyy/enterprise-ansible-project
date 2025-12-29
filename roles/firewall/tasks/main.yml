@@ -1,0 +1,12 @@
+---
+# tasks file for firewall
+- name: allow ssh
+  ufw:
+    rule: allow
+    port: 22
+
+- name: allow http
+  ufw:
+    rule: allow
+    port: 80
+

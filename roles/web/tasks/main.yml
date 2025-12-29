@@ -1,0 +1,15 @@
+---
+# tasks file for web
+- name: install apache
+  apt:
+    name: apache2
+    state: present
+    update_cache: yes
+  notify: restart apache
+
+- name: deploy config
+  template:
+    src: apache.conf.j2
+    dest: /etc/apache2/sites-enabled/000-default.conf
+  notify: restart apache
+

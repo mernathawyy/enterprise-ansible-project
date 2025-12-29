@@ -1,0 +1,22 @@
+- hosts: all
+  become: yes
+  roles:
+    - users
+    - firewall
+
+- hosts: web
+  become: yes
+  roles:
+    - web
+    - health-check
+
+- hosts: db
+  become: yes
+  roles:
+    - db
+
+- hosts: lb
+  become: yes
+  roles:
+    - loadbalancer
+

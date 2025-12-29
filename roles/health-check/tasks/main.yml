@@ -1,0 +1,9 @@
+---
+# tasks file for health-check
+- name: check apache
+  service_facts:
+
+- assert:
+    that:
+      - "'apache2' in ansible_facts.services"
+

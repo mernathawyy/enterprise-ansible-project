@@ -1,0 +1,11 @@
+---
+# tasks file for users
+- name: create users
+  user:
+    name: "{{ item }}"
+    state: present
+  loop:
+    - dev1
+    - dev2
+    - devops
+
